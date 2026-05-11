@@ -293,7 +293,7 @@ impl<'input, F: BrokenLinkCallback<'input>> Parser<'input, F> {
 
     /// Returns a reference to the internal `RefDefs` object, which provides access
     /// to the internal map of reference definitions.
-    pub fn reference_definitions(&self) -> &RefDefs<'_> {
+    pub fn reference_definitions(&self) -> &RefDefs<'input> {
         &self.allocs.refdefs
     }
 
@@ -2166,7 +2166,7 @@ pub struct OffsetIter<'a, F = DefaultBrokenLinkCallback> {
 
 impl<'a, F: BrokenLinkCallback<'a>> OffsetIter<'a, F> {
     /// Returns a reference to the internal reference definition tracker.
-    pub fn reference_definitions(&self) -> &RefDefs<'_> {
+    pub fn reference_definitions(&self) -> &RefDefs<'a> {
         self.inner.reference_definitions()
     }
 }
